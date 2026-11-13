@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { projects, categories } from './projects.mjs';
+import { series } from './series.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.codeswithroh.online';
@@ -306,12 +307,48 @@ const about = layout({
 ${contact}`,
 });
 
-// Videos
+// Videos: the daily series, then one-off videos
+const SER = `/proof-of-work/${series.slug}`, eps = series.episodes;
+const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const tweetUrl = (id) => `https://x.com/codeswithroh/status/${id}`;
+const embed = (id) => `<blockquote class="twitter-tweet" data-dnt="true"><a href="https://twitter.com/codeswithroh/status/${id}">Watch on X</a></blockquote>`;
+const pad = (n) => String(n).padStart(2, '0');
+const seriesCard = `<a class="series" href="${SER}" data-r>
+<div class="s-l"><span class="mono">Daily series · ${eps.length} episodes since ${day(eps[0].date)}</span><h2>${esc(series.name)}</h2><p>${esc(series.blurb)}</p><span class="more">Watch every episode ${icon('arrow-right')}</span></div>
+<ol class="s-eps">${eps.map((e) => `<li><b>${pad(e.n)}</b><span>${esc(e.t)}</span></li>`).join('')}</ol></a>`;
+const spanDays = Math.round((new Date(eps.at(-1).date) - new Date(eps[0].date)) / 864e5) + 1;
+const seriesPage = layout({
+  path: SER, active: 'videos', title: `${series.name}: a daily AI and growth video series by Rohit Purkait`, og: `/assets/og/${series.slug}.jpg`,
+  desc: `${eps.length} episodes of ${series.name}, a daily video series by Rohit Purkait. Each one answers a question about AI agents or growth with something he built or measured.`,
+  jsonld: [{ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'CreativeWorkSeries', name: series.name, url: `${SITE}${SER}`, description: series.blurb, author: { '@id': `${SITE}/#person` }, startDate: eps[0].date,
+      hasPart: eps.map((e) => ({ '@type': 'Episode', episodeNumber: e.n, name: e.t, abstract: e.q, datePublished: e.date, url: tweetUrl(e.id) })) },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', `${SITE}/`], ['Videos', `${SITE}/proof-of-work`], [series.name, `${SITE}${SER}`]].map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, item })) }] }],
+  body: `<header class="wrap page-h">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/proof-of-work">Videos</a> / ${esc(series.name)}</nav>
+<h1>How It Actually <em>Works</em></h1><p class="lead">${esc(series.blurb)} ${esc(series.made)}</p>
+</header>
+<section class="wrap" style="padding-bottom:28px"><div class="stats">
+<div><strong>${eps.length}</strong><span>episodes posted</span></div>
+<div><strong>${spanDays}</strong><span>days, ${day(eps[0].date)} to ${day(eps.at(-1).date)}</span></div>
+<div><strong>1</strong><span>question per episode</span></div>
+<div><strong>0</strong><span>editors hired</span></div>
+</div></section>
+<section class="wrap"><ol class="eps">${eps.map((e) => `<li class="ep" id="ep${e.n}" data-r>
+<div class="m"><div class="top"><b>${pad(e.n)}</b><time class="mono" datetime="${e.date}">${day(e.date)}</time></div>
+<h2>${esc(e.t)}</h2><p class="q"><span class="mono">Answers</span>${esc(e.q)}</p><p>${esc(e.shows)}</p>
+<div class="stack">${e.nums.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+<p class="go"><a href="${tweetUrl(e.id)}">Watch on X ${icon('arrow-up-right')}</a>${e.link ? `<a href="${e.link[1]}">${icon('github')} ${esc(e.link[0])}</a>` : ''}</p></div>
+<div class="e">${embed(e.id)}</div></li>`).join('\n')}</ol></section>
+${contact}`,
+});
+
 const pow = layout({
   path: '/proof-of-work', active: 'videos', title: 'Rohit Purkait: DevRel and Technical Video Portfolio',
-  desc: 'Six developer videos written, filmed, edited and posted solo by Rohit Purkait: technical explainers, sponsor integrations, a same-day reaction and an on-chain build.',
+  desc: `How It Actually Works, a daily series with ${eps.length} episodes so far, plus six developer videos written, filmed, edited and posted solo by Rohit Purkait.`,
   jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'DevRel and video portfolio', url: `${SITE}/proof-of-work`, author: { '@id': `${SITE}/#person` } }],
-  body: `<header class="wrap page-h"><h1>Proof of <em>work</em></h1><p class="lead">Six videos I wrote, filmed, edited and posted on my own. No team and no agency. This is what I’d bring to a DevRel or video role.</p></header>
+  body: `<header class="wrap page-h"><h1>Proof of <em>work</em></h1><p class="lead">A daily series and six one-off videos, all written, filmed, edited and posted on my own. No team and no agency. This is what I’d bring to a DevRel or video role.</p></header>
+<section class="wrap" style="padding-bottom:14px">${seriesCard}</section>
 <section class="wrap"><div class="vid">${videos.map((v) => `<article data-r><span class="mono">${v.kind}</span><h2>${esc(v.t)}</h2><p>${esc(v.d)}</p><div class="e"><blockquote class="twitter-tweet" data-dnt="true"><a href="https://twitter.com/codeswithroh/status/${v.id}">Watch on X</a></blockquote></div></article>`).join('')}</div></section>
 ${contact}`,
 });
@@ -323,13 +360,13 @@ const notFound = layout({
 
 ['site.css', 'site.js'].forEach((f) => copyFileSync(join(root, 'src', f), join(root, 'assets', f)));
 const out = (f, s) => { const p = join(root, f); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s); };
-out('index.html', home); out('projects.html', projectsPage); out('about.html', about); out('proof-of-work.html', pow); out('404.html', notFound);
+out('index.html', home); out('projects.html', projectsPage); out('about.html', about); out('proof-of-work.html', pow); out('404.html', notFound); out(`${SER.slice(1)}.html`, seriesPage);
 projects.forEach((p, i) => out(`projects/${p.slug}.html`, projectPage(p, i)));
 
-const urls = ['/', '/projects', '/about', '/proof-of-work', ...projects.map((p) => `/projects/${p.slug}`)];
+const urls = ['/', '/projects', '/about', '/proof-of-work', SER, ...projects.map((p) => `/projects/${p.slug}`)];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 out('site.webmanifest', JSON.stringify({ name: 'Rohit Purkait', short_name: 'Rohit', start_url: '/', display: 'browser', background_color: '#F7F2E8', theme_color: '#F7F2E8', icons: [{ src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
-out('llms.txt', `# Rohit Purkait\n\n> Growth engineer, AI engineer and social media strategist, online as codeswithroh. Winner of 20+ hackathons. Developer Relations Engineer at BlokCapital. Creator of Tastemaker, a Claude Code skill with ${facts.stars} GitHub stars.\n\n## Pages\n- [About](${SITE}/about): background, experience, awards, education\n- [Projects](${SITE}/projects): every project\n- [Videos](${SITE}/proof-of-work): developer video work\n\n${Object.entries(categories).map(([k, c]) => `## ${c.label}\n${projects.filter((p) => p.cat === k).map((p) => `- [${p.name}](${SITE}/projects/${p.slug}): ${p.tagline}`).join('\n')}`).join('\n\n')}\n\n## Contact\n- Email: ${EMAIL}\n- GitHub: ${links.github}\n- X: ${links.x}\n- LinkedIn: ${links.linkedin}\n`);
-if (process.argv[2] === '--og') writeFileSync(join(root, 'assets/og/list.json'), JSON.stringify(projects.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, tint: tint(p), shot: hasShot(p) }))));
+out('llms.txt', `# Rohit Purkait\n\n> Growth engineer, AI engineer and social media strategist, online as codeswithroh. Winner of 20+ hackathons. Developer Relations Engineer at BlokCapital. Creator of Tastemaker, a Claude Code skill with ${facts.stars} GitHub stars.\n\n## Pages\n- [About](${SITE}/about): background, experience, awards, education\n- [Projects](${SITE}/projects): every project\n- [Videos](${SITE}/proof-of-work): developer video work\n- [${series.name}](${SITE}${SER}): daily video series, ${eps.length} episodes\n\n${Object.entries(categories).map(([k, c]) => `## ${c.label}\n${projects.filter((p) => p.cat === k).map((p) => `- [${p.name}](${SITE}/projects/${p.slug}): ${p.tagline}`).join('\n')}`).join('\n\n')}\n\n## Contact\n- Email: ${EMAIL}\n- GitHub: ${links.github}\n- X: ${links.x}\n- LinkedIn: ${links.linkedin}\n`);
+if (process.argv[2] === '--og') writeFileSync(join(root, 'assets/og/list.json'), JSON.stringify([...projects.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, tint: tint(p), shot: hasShot(p) })), { slug: series.slug, name: series.name, tagline: `A daily video series. ${eps.length} episodes, one question each.`, tint: 'butter', shot: false }]));
 console.log(`built ${urls.length} pages`);
