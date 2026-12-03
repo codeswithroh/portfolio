@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.codeswithroh.online/sitemap.xml
+Sitemap: https://www.codeswithroh.live/sitemap.xml

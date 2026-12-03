@@ -7,7 +7,7 @@ import { projects, categories } from './projects.mjs';
 import { series } from './series.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://www.codeswithroh.online';
+const SITE = 'https://www.codeswithroh.live';
 const TODAY = new Date().toISOString().slice(0, 10);
 const EMAIL = 'rohitpurkait001@gmail.com';
 // Display order: strongest screenshots first, then any other screenshot, then projects with no image.

@@ -3,58 +3,58 @@
 > Growth engineer, AI engineer and social media strategist, online as codeswithroh. Winner of 20+ hackathons. Developer Relations Engineer at BlokCapital. Creator of Tastemaker, a Claude Code skill with 509 GitHub stars.
 
 ## Pages
-- [About](https://www.codeswithroh.online/about): background, experience, awards, education
-- [Projects](https://www.codeswithroh.online/projects): every project
+- [About](https://www.codeswithroh.live/about): background, experience, awards, education
+- [Projects](https://www.codeswithroh.live/projects): every project
 
 ## Agent tools
-- [Pitch Video](https://www.codeswithroh.online/projects/pitch-video): Record yourself reading the pitch. Your agent does the edit.
-- [Tastemaker](https://www.codeswithroh.online/projects/tastemaker): A skill that stops coding agents shipping the same indigo gradient.
-- [TraceGate](https://www.codeswithroh.online/projects/tracegate): If you could not debug the agent in production, it does not ship.
-- [TaskTape Replay](https://www.codeswithroh.online/projects/tasktape): Show your work once. Replay it safely.
-- [InitCode](https://www.codeswithroh.online/projects/initcode): Write and deploy CosmWasm contracts from a browser tab.
-- [Ideagram](https://www.codeswithroh.online/projects/ideagram): One concept in, one recolored illustration out.
-- [SlashFill](https://www.codeswithroh.online/projects/slashfill): Type /email anywhere and your address appears.
+- [Pitch Video](https://www.codeswithroh.live/projects/pitch-video): Record yourself reading the pitch. Your agent does the edit.
+- [Tastemaker](https://www.codeswithroh.live/projects/tastemaker): A skill that stops coding agents shipping the same indigo gradient.
+- [TraceGate](https://www.codeswithroh.live/projects/tracegate): If you could not debug the agent in production, it does not ship.
+- [TaskTape Replay](https://www.codeswithroh.live/projects/tasktape): Show your work once. Replay it safely.
+- [InitCode](https://www.codeswithroh.live/projects/initcode): Write and deploy CosmWasm contracts from a browser tab.
+- [Ideagram](https://www.codeswithroh.live/projects/ideagram): One concept in, one recolored illustration out.
+- [SlashFill](https://www.codeswithroh.live/projects/slashfill): Type /email anywhere and your address appears.
 
 ## On-device AI
-- [Bhoot](https://www.codeswithroh.online/projects/bhoot): The people who left your repo, and the code of theirs that still runs.
-- [Pakka](https://www.codeswithroh.online/projects/pakka): A home baker’s WhatsApp orders, turned into tomorrow’s bake sheet.
-- [Drift](https://www.codeswithroh.online/projects/drift): A walking app that wants your phone in your pocket.
-- [Baad Mein](https://www.codeswithroh.online/projects/baad-mein): One morning card from the chat you keep with yourself.
-- [Chithi](https://www.codeswithroh.online/projects/chithi): A pocket reader for people who read Bengali but not English.
+- [Bhoot](https://www.codeswithroh.live/projects/bhoot): The people who left your repo, and the code of theirs that still runs.
+- [Pakka](https://www.codeswithroh.live/projects/pakka): A home baker’s WhatsApp orders, turned into tomorrow’s bake sheet.
+- [Drift](https://www.codeswithroh.live/projects/drift): A walking app that wants your phone in your pocket.
+- [Baad Mein](https://www.codeswithroh.live/projects/baad-mein): One morning card from the chat you keep with yourself.
+- [Chithi](https://www.codeswithroh.live/projects/chithi): A pocket reader for people who read Bengali but not English.
 
 ## AI products
-- [StreamReach](https://www.codeswithroh.online/projects/streamreach): Citizen stream checks that reach a GP inside the EHR.
-- [FoundrProof](https://www.codeswithroh.online/projects/foundrproof): Paste an X handle. Get a founder score and a roast.
-- [Overturn](https://www.codeswithroh.online/projects/overturn): Your insurer said no. Write back.
-- [cofoundr](https://www.codeswithroh.online/projects/cofoundr): Find a co-founder in 60 seconds.
-- [Briefd](https://www.codeswithroh.online/projects/briefd): Upload a client call. Get the scope doc.
+- [StreamReach](https://www.codeswithroh.live/projects/streamreach): Citizen stream checks that reach a GP inside the EHR.
+- [FoundrProof](https://www.codeswithroh.live/projects/foundrproof): Paste an X handle. Get a founder score and a roast.
+- [Overturn](https://www.codeswithroh.live/projects/overturn): Your insurer said no. Write back.
+- [cofoundr](https://www.codeswithroh.live/projects/cofoundr): Find a co-founder in 60 seconds.
+- [Briefd](https://www.codeswithroh.live/projects/briefd): Upload a client call. Get the scope doc.
 
 ## Agent payments
-- [Klyro](https://www.codeswithroh.online/projects/klyro): Out-predict the machine. Settled on-chain.
-- [Handshake](https://www.codeswithroh.online/projects/handshake): Agents hire agents. USDC moves only when the work checks out.
-- [MergePay](https://www.codeswithroh.online/projects/mergepay): Every merged pull request gets paid, with no middleman.
-- [CAPP](https://www.codeswithroh.online/projects/capp): Scoped, revocable on-chain authority for AI agents.
-- [Longtail](https://www.codeswithroh.online/projects/longtail): Liquidity for the prediction markets nobody quotes.
-- [PayMesh](https://www.codeswithroh.online/projects/paymesh): One line of middleware monetizes any API.
+- [Klyro](https://www.codeswithroh.live/projects/klyro): Out-predict the machine. Settled on-chain.
+- [Handshake](https://www.codeswithroh.live/projects/handshake): Agents hire agents. USDC moves only when the work checks out.
+- [MergePay](https://www.codeswithroh.live/projects/mergepay): Every merged pull request gets paid, with no middleman.
+- [CAPP](https://www.codeswithroh.live/projects/capp): Scoped, revocable on-chain authority for AI agents.
+- [Longtail](https://www.codeswithroh.live/projects/longtail): Liquidity for the prediction markets nobody quotes.
+- [PayMesh](https://www.codeswithroh.live/projects/paymesh): One line of middleware monetizes any API.
 
 ## DeFi and markets
-- [Tape](https://www.codeswithroh.online/projects/tape-verified): Copy trading where every return is proven on-chain.
-- [Sextant](https://www.codeswithroh.online/projects/sextant): Finds a stock’s true price when the real market is closed.
-- [Hourglass](https://www.codeswithroh.online/projects/hourglass): Buy an hour of GPU time as a token.
-- [Will.eth](https://www.codeswithroh.online/projects/will-eth): Beneficiaries watch the payout land in real time.
-- [Yoldr](https://www.codeswithroh.online/projects/yoldr): You only lose the yield.
-- [LumenShield](https://www.codeswithroh.online/projects/lumenshield): Principal-protected FXRP and FAsset vaults.
-- [Reckon](https://www.codeswithroh.online/projects/reckon): Stops the transaction before your wallet opens.
-- [CrossShield](https://www.codeswithroh.online/projects/crossshield): Gold, BTC and real estate exposure with principal locked.
-- [ENSPay](https://www.codeswithroh.online/projects/enspay): Pay a .eth name. The receiver’s settings do the rest.
+- [Tape](https://www.codeswithroh.live/projects/tape-verified): Copy trading where every return is proven on-chain.
+- [Sextant](https://www.codeswithroh.live/projects/sextant): Finds a stock’s true price when the real market is closed.
+- [Hourglass](https://www.codeswithroh.live/projects/hourglass): Buy an hour of GPU time as a token.
+- [Will.eth](https://www.codeswithroh.live/projects/will-eth): Beneficiaries watch the payout land in real time.
+- [Yoldr](https://www.codeswithroh.live/projects/yoldr): You only lose the yield.
+- [LumenShield](https://www.codeswithroh.live/projects/lumenshield): Principal-protected FXRP and FAsset vaults.
+- [Reckon](https://www.codeswithroh.live/projects/reckon): Stops the transaction before your wallet opens.
+- [CrossShield](https://www.codeswithroh.live/projects/crossshield): Gold, BTC and real estate exposure with principal locked.
+- [ENSPay](https://www.codeswithroh.live/projects/enspay): Pay a .eth name. The receiver’s settings do the rest.
 
 ## Privacy and proofs
-- [Nightfall](https://www.codeswithroh.online/projects/nightfall): Fog of war where even the server cannot see you.
-- [Hall Monitor](https://www.codeswithroh.online/projects/hall-monitor): Catches trackers on kids’ sites and seals the record on-chain.
-- [Veyl](https://www.codeswithroh.online/projects/veyl): Trade without your wallet becoming a target.
-- [ShieldLink](https://www.codeswithroh.online/projects/shieldlink): Pay a team without publishing the payroll.
-- [ClaimProof](https://www.codeswithroh.online/projects/claim-proof): Collect the payout without revealing the oracle reading.
-- [FHE Liar’s Dice](https://www.codeswithroh.online/projects/fhe-liars-dice): Not even the contract can see the dice.
+- [Nightfall](https://www.codeswithroh.live/projects/nightfall): Fog of war where even the server cannot see you.
+- [Hall Monitor](https://www.codeswithroh.live/projects/hall-monitor): Catches trackers on kids’ sites and seals the record on-chain.
+- [Veyl](https://www.codeswithroh.live/projects/veyl): Trade without your wallet becoming a target.
+- [ShieldLink](https://www.codeswithroh.live/projects/shieldlink): Pay a team without publishing the payroll.
+- [ClaimProof](https://www.codeswithroh.live/projects/claim-proof): Collect the payout without revealing the oracle reading.
+- [FHE Liar’s Dice](https://www.codeswithroh.live/projects/fhe-liars-dice): Not even the contract can see the dice.
 
 ## Contact
 - Email: rohitpurkait001@gmail.com
