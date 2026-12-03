@@ -1,5 +1,5 @@
 // Zero-dependency static generator. Run `node src/build.mjs`; output is committed so Vercel serves it as is.
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -16,11 +16,17 @@ const rank = (p) => { const i = imageRank.indexOf(p.slug); return i >= 0 ? i : e
 projects.sort((a, b) => rank(a) - rank(b));
 // Assets are cached for a week, so the URL has to change with the content.
 const ver = (f) => createHash('md5').update(readFileSync(join(root, 'src', f))).digest('hex').slice(0, 8);
+// X suspended the account (Dec 2026). While false: the videos page and the series page are not built (their
+// URLs 404), the nav and links that point to them go away, and the hero dock shows Instagram in place of X.
+// Set both back to true once the X account is restored, then rebuild and deploy.
+const SHOW_VIDEOS = false;
+const X_LIVE = false;
 const facts = { stars: 509, forks: 53, repos2026: 65, chains: 18, hackathons: 20 };
 
 const links = {
   github: 'https://github.com/codeswithroh', x: 'https://x.com/codeswithroh',
   linkedin: 'https://linkedin.com/in/rohitpurkait', youtube: 'https://youtube.com/@rohitpurkait4046',
+  instagram: 'https://www.instagram.com/codeswithroh_/',
 };
 const experience = [
   { co: 'BlokCapital', role: 'Developer Relations Engineer', when: 'Jan 2026 to now', note: 'Docs, SDK guides, quickstarts, workshops and open-source reference code for external builders.' },
@@ -75,7 +81,7 @@ const person = {
 
 function layout({ path, title, desc, body, jsonld = [], active, og = '/assets/og/home.jpg', type = 'website' }) {
   const canonical = SITE + (path === '/' ? '/' : path);
-  const nav = [['/projects', 'Work', 'work'], ['/about', 'About', 'about'], ['/proof-of-work', 'Videos', 'videos']]
+  const nav = [['/projects', 'Work', 'work'], ['/about', 'About', 'about'], ...(SHOW_VIDEOS ? [['/proof-of-work', 'Videos', 'videos']] : [])]
     .map(([h, l, k]) => `<a class="l" href="${h}"${active === k ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   return `<!doctype html>
 <html lang="en">
@@ -178,7 +184,7 @@ const home = layout({
 </div>
 <nav class="dock" aria-label="Find me elsewhere">
 <a href="${links.github}" rel="me" style="background:#201C17" aria-label="GitHub">${icon('github')}</a>
-<a href="${links.x}" rel="me" style="background:#fff;border:1px solid var(--line)" class="dark" aria-label="X">${icon('x')}</a>
+${X_LIVE ? `<a href="${links.x}" rel="me" style="background:#fff;border:1px solid var(--line)" class="dark" aria-label="X">${icon('x')}</a>` : `<a href="${links.instagram}" rel="me" style="background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF)" aria-label="Instagram">${icon('instagram')}</a>`}
 <a href="${links.linkedin}" rel="me" style="background:#0A66C2" aria-label="LinkedIn">${icon('linkedin')}</a>
 <a href="${links.youtube}" rel="me" style="background:#D62B20" aria-label="YouTube">${icon('youtube')}</a>
 <i></i>
@@ -203,7 +209,7 @@ const home = layout({
 <div class="chart" data-r><span class="mono">Tastemaker, GitHub stars</span><h3>0 to ${facts.stars} in under four months</h3>${starChart()}<div class="does">${['Growth engineering', 'Social media strategy', 'Short-form video', 'SEO', 'Launch campaigns'].map((x) => `<span>${x}</span>`).join('')}</div></div>
 <div class="side-t">
 <a class="gt t-butter" href="/projects/cofoundr" data-r><strong>500+</strong><p>organic users on cofoundr with zero paid acquisition.</p></a>
-<a class="gt t-pink" href="/proof-of-work" data-r><strong>6 videos</strong><p>Scripted, filmed, edited and posted solo, sponsors included.</p></a>
+<a class="gt t-pink" href="${SHOW_VIDEOS ? '/proof-of-work' : links.instagram}" data-r><strong>6 videos</strong><p>Scripted, filmed, edited and posted solo, sponsors included.</p></a>
 </div></div>
 </section>
 
@@ -294,7 +300,7 @@ const about = layout({
 <p>I build fast and in public: ${facts.repos2026} public repos so far in 2026, across agent tools, on-device AI and onchain apps. My most used project is <a href="/projects/tastemaker">Tastemaker</a>, a skill that stops coding agents shipping the same generic UI. It has ${facts.stars} GitHub stars and ${facts.forks} forks.</p>
 <p>One idea runs through most of it: software should check its own work. In Pakka and Baad Mein the model reads and code verifies. In MergePay and Handshake the contract checks the work before money moves. In Bhoot, git vouches for every claim. Models are good enough to act now, and the useful question is who verifies them.</p>
 <p>By day I’m a Developer Relations Engineer at BlokCapital, where I write the docs, SDK guides and reference code that get outside developers to a first integration. Before that I built neobanking backends at Orbitxpay and frontends at Metaborong.</p>
-<p>I also make videos. I write, film, edit and post them myself, and you can see <a href="/proof-of-work">six of them here</a>. Lately I’ve been drawn to small tools for real people, like <a href="/projects/chithi">Chithi</a>, which reads bills aloud for my family in Bengali, and <a href="/projects/pakka">Pakka</a>, which turns a home baker’s WhatsApp orders into a bake sheet.</p>
+<p>I also make videos. I write, film, edit and post them myself, and ${SHOW_VIDEOS ? 'you can see <a href="/proof-of-work">six of them here</a>' : `you can watch them on <a href="${links.instagram}">Instagram</a>`}. Lately I’ve been drawn to small tools for real people, like <a href="/projects/chithi">Chithi</a>, which reads bills aloud for my family in Bengali, and <a href="/projects/pakka">Pakka</a>, which turns a home baker’s WhatsApp orders into a bake sheet.</p>
 </div>
 <div class="t-photo" style="border-radius:var(--r);overflow:hidden"><img src="/assets/rohit-purkait.jpg" width="460" height="460" alt="Portrait of Rohit Purkait outdoors"></div>
 </section>
@@ -360,13 +366,15 @@ const notFound = layout({
 
 ['site.css', 'site.js'].forEach((f) => copyFileSync(join(root, 'src', f), join(root, 'assets', f)));
 const out = (f, s) => { const p = join(root, f); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s); };
-out('index.html', home); out('projects.html', projectsPage); out('about.html', about); out('proof-of-work.html', pow); out('404.html', notFound); out(`${SER.slice(1)}.html`, seriesPage);
+out('index.html', home); out('projects.html', projectsPage); out('about.html', about); out('404.html', notFound);
+if (SHOW_VIDEOS) { out('proof-of-work.html', pow); out(`${SER.slice(1)}.html`, seriesPage); }
+else ['proof-of-work.html', 'proof-of-work'].forEach((f) => rmSync(join(root, f), { recursive: true, force: true }));
 projects.forEach((p, i) => out(`projects/${p.slug}.html`, projectPage(p, i)));
 
-const urls = ['/', '/projects', '/about', '/proof-of-work', SER, ...projects.map((p) => `/projects/${p.slug}`)];
+const urls = ['/', '/projects', '/about', ...(SHOW_VIDEOS ? ['/proof-of-work', SER] : []),...projects.map((p) => `/projects/${p.slug}`)];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 out('site.webmanifest', JSON.stringify({ name: 'Rohit Purkait', short_name: 'Rohit', start_url: '/', display: 'browser', background_color: '#F7F2E8', theme_color: '#F7F2E8', icons: [{ src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
-out('llms.txt', `# Rohit Purkait\n\n> Growth engineer, AI engineer and social media strategist, online as codeswithroh. Winner of 20+ hackathons. Developer Relations Engineer at BlokCapital. Creator of Tastemaker, a Claude Code skill with ${facts.stars} GitHub stars.\n\n## Pages\n- [About](${SITE}/about): background, experience, awards, education\n- [Projects](${SITE}/projects): every project\n- [Videos](${SITE}/proof-of-work): developer video work\n- [${series.name}](${SITE}${SER}): daily video series, ${eps.length} episodes\n\n${Object.entries(categories).map(([k, c]) => `## ${c.label}\n${projects.filter((p) => p.cat === k).map((p) => `- [${p.name}](${SITE}/projects/${p.slug}): ${p.tagline}`).join('\n')}`).join('\n\n')}\n\n## Contact\n- Email: ${EMAIL}\n- GitHub: ${links.github}\n- X: ${links.x}\n- LinkedIn: ${links.linkedin}\n`);
+out('llms.txt', `# Rohit Purkait\n\n> Growth engineer, AI engineer and social media strategist, online as codeswithroh. Winner of 20+ hackathons. Developer Relations Engineer at BlokCapital. Creator of Tastemaker, a Claude Code skill with ${facts.stars} GitHub stars.\n\n## Pages\n- [About](${SITE}/about): background, experience, awards, education\n- [Projects](${SITE}/projects): every project\n${SHOW_VIDEOS ? `- [Videos](${SITE}/proof-of-work): developer video work\n- [${series.name}](${SITE}${SER}): daily video series, ${eps.length} episodes\n` : ''}\n${Object.entries(categories).map(([k, c]) => `## ${c.label}\n${projects.filter((p) => p.cat === k).map((p) => `- [${p.name}](${SITE}/projects/${p.slug}): ${p.tagline}`).join('\n')}`).join('\n\n')}\n\n## Contact\n- Email: ${EMAIL}\n- GitHub: ${links.github}\n- X: ${links.x}\n- LinkedIn: ${links.linkedin}\n`);
 if (process.argv[2] === '--og') writeFileSync(join(root, 'assets/og/list.json'), JSON.stringify([...projects.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, tint: tint(p), shot: hasShot(p) })), { slug: series.slug, name: series.name, tagline: `A daily video series. ${eps.length} episodes, one question each.`, tint: 'butter', shot: false }]));
 console.log(`built ${urls.length} pages`);

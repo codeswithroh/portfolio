@@ -5,8 +5,6 @@
 ## Pages
 - [About](https://www.codeswithroh.online/about): background, experience, awards, education
 - [Projects](https://www.codeswithroh.online/projects): every project
-- [Videos](https://www.codeswithroh.online/proof-of-work): developer video work
-- [How It Actually Works](https://www.codeswithroh.online/proof-of-work/how-it-actually-works): daily video series, 12 episodes
 
 ## Agent tools
 - [Pitch Video](https://www.codeswithroh.online/projects/pitch-video): Record yourself reading the pitch. Your agent does the edit.
