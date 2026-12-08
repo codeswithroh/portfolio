@@ -5,6 +5,9 @@
 ## Pages
 - [About](https://www.codeswithroh.live/about): background, experience, awards, education
 - [Projects](https://www.codeswithroh.live/projects): every project
+- [Growth](https://www.codeswithroh.live/growth): BlokCapital, 300 to 3,000+ registered users in 4 months; AI client content, 1M+ impressions
+- [Videos](https://www.codeswithroh.live/proof-of-work): 28 videos, on YouTube
+- [How It Actually Works](https://www.codeswithroh.live/proof-of-work/how-it-actually-works): video series, 23 episodes
 
 ## Agent tools
 - [Pitch Video](https://www.codeswithroh.live/projects/pitch-video): Record yourself reading the pitch. Your agent does the edit.
@@ -59,5 +62,7 @@
 ## Contact
 - Email: rohitpurkait001@gmail.com
 - GitHub: https://github.com/codeswithroh
-- X: https://x.com/codeswithroh
+- X: https://x.com/rohitgrowth
+- Instagram: https://www.instagram.com/codeswithroh_/
+- YouTube: https://youtube.com/@rohitpurkait4046
 - LinkedIn: https://linkedin.com/in/rohitpurkait

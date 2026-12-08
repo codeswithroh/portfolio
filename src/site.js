@@ -1,6 +1,12 @@
 (function () {
   var d = document, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Stop the skeleton shimmer once each image has loaded.
+  d.querySelectorAll('img').forEach(function (im) {
+    var ok = function () { im.classList.add('ok'); };
+    if (im.complete && im.naturalWidth) ok(); else { im.addEventListener('load', ok); im.addEventListener('error', ok); }
+  });
+
   if ('IntersectionObserver' in window && !reduce) {
     d.documentElement.classList.add('js');
     var io = new IntersectionObserver(function (es) {
@@ -144,13 +150,16 @@
     if (h && d.querySelector('.chips [data-c="' + h + '"]')) pick(h);
   }
 
-  var tweets = d.querySelectorAll('.twitter-tweet');
-  if (tweets.length && 'IntersectionObserver' in window) {
-    var load = new IntersectionObserver(function (es) {
-      if (!es.some(function (e) { return e.isIntersecting; })) return;
-      load.disconnect();
-      var s = d.createElement('script'); s.src = 'https://platform.twitter.com/widgets.js'; s.async = true; d.body.appendChild(s);
-    }, { rootMargin: '400px' });
-    tweets.forEach(function (t) { load.observe(t); });
-  }
+  // YouTube: the thumbnail becomes the player on click. Without JS the link opens YouTube.
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.yt[data-yt]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = d.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+    f.title = a.getAttribute('aria-label') || 'YouTube video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    a.replaceChildren(f); a.removeAttribute('href');
+  });
 })();

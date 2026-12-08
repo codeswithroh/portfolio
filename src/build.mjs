@@ -16,20 +16,19 @@ const rank = (p) => { const i = imageRank.indexOf(p.slug); return i >= 0 ? i : e
 projects.sort((a, b) => rank(a) - rank(b));
 // Assets are cached for a week, so the URL has to change with the content.
 const ver = (f) => createHash('md5').update(readFileSync(join(root, 'src', f))).digest('hex').slice(0, 8);
-// X suspended the account (Dec 2026). While false: the videos page and the series page are not built (their
-// URLs 404), the nav and links that point to them go away, and the hero dock shows Instagram in place of X.
-// Set both back to true once the X account is restored, then rebuild and deploy.
-const SHOW_VIDEOS = false;
-const X_LIVE = false;
+// The old X account (@codeswithroh) was suspended in Dec 2026, so videos play from YouTube now, not X embeds.
+// SHOW_VIDEOS builds the videos and series pages. X_LIVE shows X (the new @rohitgrowth account) in the hero dock.
+const SHOW_VIDEOS = true;
+const X_LIVE = true;
 const facts = { stars: 509, forks: 53, repos2026: 65, chains: 18, hackathons: 20 };
 
 const links = {
-  github: 'https://github.com/codeswithroh', x: 'https://x.com/codeswithroh',
+  github: 'https://github.com/codeswithroh', x: 'https://x.com/rohitgrowth',
   linkedin: 'https://linkedin.com/in/rohitpurkait', youtube: 'https://youtube.com/@rohitpurkait4046',
   instagram: 'https://www.instagram.com/codeswithroh_/',
 };
 const experience = [
-  { co: 'BlokCapital', role: 'Developer Relations Engineer', when: 'Jan 2026 to now', note: 'Docs, SDK guides, quickstarts, workshops and open-source reference code for external builders.' },
+  { co: 'BlokCapital', role: 'Developer Relations Engineer', when: 'Jan 2026 to now', note: 'Ran growth: 300 to 3,000+ registered users and 100 to 1,000+ active in four months, through referrals, video ambassadors and daily content. Also docs, SDK guides and reference code for outside builders.' },
   { co: 'Orbitxpay', role: 'Senior Backend Developer', when: '2025', note: 'Backend for a neobanking stack: payments engine and card issuing. Cut reporting latency by about 60%.' },
   { co: 'Metaborong', role: 'Full Stack Developer', when: '2024 to 2025', note: 'React and Next.js interfaces, shared component libraries, accessible UI.' },
   { co: 'PredictRAM', role: 'Software Developer I', when: '2022 to 2024', note: 'Led 20 people on a financial research platform for web and mobile.' },
@@ -51,14 +50,33 @@ const skills = {
   'Languages': ['TypeScript', 'Python', 'Solidity', 'Cadence', 'Rust'],
   'Frameworks': ['Next.js', 'React', 'NestJS', 'FastAPI', 'viem and wagmi', 'PostgreSQL', 'MongoDB'],
 };
+// One-off videos on YouTube. The older one-offs lived only on the suspended X account.
 const videos = [
-  { id: '2046205861383807471', kind: 'Founder-led launch', t: 'cofoundr launch video', d: 'The launch video for my own product. I wrote the hook, filmed it, edited it and posted it.' },
-  { id: '2085351218965078346', kind: 'Technical build', t: 'FHE Liar’s Dice on Fhenix CoFHE', d: 'The content is a working game I built. Dice stay encrypted on-chain until the reveal, so "confidential compute" stops being abstract.' },
-  { id: '2086804614146666926', kind: 'Technical explainer', t: 'Fixing 1970s cross-border payment rails', d: 'How Sera replaces the correspondent-banking chain with on-chain settlement. Infrastructure-level, not a sponsor read.' },
-  { id: '2086375097187877121', kind: 'Sponsored integration', t: 'Willow Voice in a real workflow', d: 'Willow woven through ChatGPT, Gmail, Slack and coding, built around the moment typing starts to feel slow.' },
-  { id: '2088925623779799475', kind: 'Tutorial', t: 'Picking a local LLM without guessing', d: 'Starts from a frozen machine and the wrong Ollama model, then covers RAM, storage and GPU, and how local.ai removes the guessing.' },
-  { id: '2087534144523804705', kind: 'Rapid reaction', t: 'OpenAI Health, explained the same day', d: 'What it connects to, what it does, and whether you would trust AI with your medical history, while it was still the day’s news.' },
+  { yt: 'rD0iSxjf1co', kind: 'Growth story', t: 'Dropbox was losing money on every customer, until this', d: 'Dropbox paid $233 to $388 in ads for a $99 customer. Invite a friend, both get 500 MB, and it went from 100,000 to 4M users in 15 months.' },
+  { yt: 'UMJ0WbpOO1c', kind: 'Sponsored explainer', t: 'You can hold $1,000 in crypto and still be broke', d: 'Made for Bitget Wallet: USDT stuck on Tron with zero TRX for gas, and how paying gas in the stablecoin you hold fixes it.' },
+  { yt: '9JALAKGUeL8', kind: 'Technical build', t: 'Day Zero: spot the new tokens that will be rugged', d: 'A working tool I built on the CoinMarketCap API, shown end to end.' },
+  { yt: 'PJ1JC8q7FNc', short: true, kind: 'Growth short', t: 'They covered tanks in QR codes. The drones booked a call.', d: 'An AI-generated short that sells growth engineering in under a minute.' },
+  { yt: 'KSvKzMPiTME', short: true, kind: 'Intro', t: 'Growth engineer and DevRel, in one minute', d: 'Who I am and what I do for the brands I work with.' },
 ];
+const eps = series.episodes;
+// BlokCapital growth programme, from Rohit's "Growth Proof of Work" doc (Dec 2026). Kept separate from team or industry numbers.
+const blok = {
+  before: [['Registered users', 300, 3000], ['Active users', 100, 1000], ['X followers', 3000, 5000]],
+  plays: [
+    ['Two-sided referrals', 'Both the inviter and the new user got a reward the day they joined.', '~500 referral signups'],
+    ['Video ambassadors', 'Community members sent short videos pitching how they wanted to help. The best became ambassadors.', '600+ video submissions'],
+    ['Education series', 'Team members explained crypto basics from their own accounts, with AI-assisted docs behind them.', 'Daily posting'],
+    ['Spaces and collabs', 'Live X Spaces and joint campaigns with other projects, aimed at inbound leads.', '10 Spaces · 11 collabs'],
+  ],
+  biz: [['~30', 'inbound leads'], ['5', 'clients signed'], ['~20K', 'DAO members']],
+  proof: [
+    ['Waitlist launch', 'https://x.com/blok_cap/status/2111068603693043780'],
+    ['Video ambassador campaign', 'https://x.com/blok_cap/status/2115776557050364050'],
+    ['ShiftRWA × BlokCapital Space', 'https://x.com/ShiftRWA/status/2113244316973813906'],
+  ],
+  ai: [['1M+', 'combined impressions'], ['15K–30K', 'views on one X video'], ['10–50', 'inbound leads, estimated']],
+  aiClients: [['Hellyeah AI', 'https://www.hellyeahai.com/', 'AI ad platform'], ['Unfair.so', 'https://unfair.so/', 'creator campaign platform']],
+};
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const icon = (n) => readFileSync(join(root, `assets/icons/${n}.svg`), 'utf8').replace(/^<svg[^>]*?(viewBox="[^"]*")[^>]*>/, '<svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" $1>');
@@ -76,12 +94,12 @@ const person = {
   alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Indian Institute of Technology Madras' }, { '@type': 'CollegeOrUniversity', name: 'Techno Main Salt Lake' }],
   knowsAbout: ['Growth engineering', 'Social media strategy', 'Short-form video', 'SEO', 'AI agents', 'Model Context Protocol', 'Claude Code skills', 'On-device AI', 'Developer relations', 'Solidity', 'DeFi', 'TypeScript'],
   award: ['Winner of 20+ hackathons', ...awards.slice(0, 3).map((a) => `${a.name}: ${a.what}`)],
-  sameAs: [links.github, links.x, links.linkedin, links.youtube, 'https://github.com/CodeswithrohStudio'],
+  sameAs: [links.github, links.x, links.instagram, links.linkedin, links.youtube, 'https://github.com/CodeswithrohStudio'],
 };
 
 function layout({ path, title, desc, body, jsonld = [], active, og = '/assets/og/home.jpg', type = 'website' }) {
   const canonical = SITE + (path === '/' ? '/' : path);
-  const nav = [['/projects', 'Work', 'work'], ['/about', 'About', 'about'], ...(SHOW_VIDEOS ? [['/proof-of-work', 'Videos', 'videos']] : [])]
+  const nav = [['/projects', 'Work', 'work'], ['/growth', 'Growth', 'growth'], ...(SHOW_VIDEOS ? [['/proof-of-work', 'Videos', 'videos']] : []), ['/about', 'About', 'about']]
     .map(([h, l, k]) => `<a class="l" href="${h}"${active === k ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   return `<!doctype html>
 <html lang="en">
@@ -116,6 +134,7 @@ function layout({ path, title, desc, body, jsonld = [], active, og = '/assets/og
 <link rel="me" href="${links.x}">
 <link rel="preload" href="/assets/fonts/zodiak-italic-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${ver('site.css')}">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/projects/*"},"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
 ${jsonld.map(ld).join('\n')}
 </head>
 <body>
@@ -131,7 +150,7 @@ ${body}
 </main>
 <footer class="wrap foot">
 <span>Rohit Purkait · India</span>
-<span><a href="${links.github}" rel="me">GitHub</a><a href="${links.x}" rel="me">X</a><a href="${links.linkedin}" rel="me">LinkedIn</a><a href="${links.youtube}" rel="me">YouTube</a><a href="mailto:${EMAIL}">Email</a></span>
+<span><a href="${links.github}" rel="me">GitHub</a><a href="${links.x}" rel="me">X</a><a href="${links.instagram}" rel="me">Instagram</a><a href="${links.linkedin}" rel="me">LinkedIn</a><a href="${links.youtube}" rel="me">YouTube</a><a href="mailto:${EMAIL}">Email</a></span>
 </footer>
 <script src="/assets/site.js?v=${ver('site.js')}" defer></script>
 </body>
@@ -184,7 +203,8 @@ const home = layout({
 </div>
 <nav class="dock" aria-label="Find me elsewhere">
 <a href="${links.github}" rel="me" style="background:#201C17" aria-label="GitHub">${icon('github')}</a>
-${X_LIVE ? `<a href="${links.x}" rel="me" style="background:#fff;border:1px solid var(--line)" class="dark" aria-label="X">${icon('x')}</a>` : `<a href="${links.instagram}" rel="me" style="background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF)" aria-label="Instagram">${icon('instagram')}</a>`}
+${X_LIVE ? `<a href="${links.x}" rel="me" style="background:#fff;border:1px solid var(--line)" class="dark" aria-label="X">${icon('x')}</a>` : ''}
+<a href="${links.instagram}" rel="me" style="background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF)" aria-label="Instagram">${icon('instagram')}</a>
 <a href="${links.linkedin}" rel="me" style="background:#0A66C2" aria-label="LinkedIn">${icon('linkedin')}</a>
 <a href="${links.youtube}" rel="me" style="background:#D62B20" aria-label="YouTube">${icon('youtube')}</a>
 <i></i>
@@ -208,8 +228,9 @@ ${X_LIVE ? `<a href="${links.x}" rel="me" style="background:#fff;border:1px soli
 <div class="growth">
 <div class="chart" data-r><span class="mono">Tastemaker, GitHub stars</span><h3>0 to ${facts.stars} in under four months</h3>${starChart()}<div class="does">${['Growth engineering', 'Social media strategy', 'Short-form video', 'SEO', 'Launch campaigns'].map((x) => `<span>${x}</span>`).join('')}</div></div>
 <div class="side-t">
+<a class="gt t-sky" href="/growth" data-r><strong>300 → 3,000+</strong><p>users at BlokCapital in 4 months. Active users 100 → 1,000+.</p></a>
 <a class="gt t-butter" href="/projects/cofoundr" data-r><strong>500+</strong><p>organic users on cofoundr with zero paid acquisition.</p></a>
-<a class="gt t-pink" href="${SHOW_VIDEOS ? '/proof-of-work' : links.instagram}" data-r><strong>6 videos</strong><p>Scripted, filmed, edited and posted solo, sponsors included.</p></a>
+<a class="gt t-pink" href="/proof-of-work" data-r><strong>${eps.length + videos.length} videos</strong><p>Scripted, filmed, edited and posted solo, sponsors included.</p></a>
 </div></div>
 </section>
 
@@ -300,7 +321,7 @@ const about = layout({
 <p>I build fast and in public: ${facts.repos2026} public repos so far in 2026, across agent tools, on-device AI and onchain apps. My most used project is <a href="/projects/tastemaker">Tastemaker</a>, a skill that stops coding agents shipping the same generic UI. It has ${facts.stars} GitHub stars and ${facts.forks} forks.</p>
 <p>One idea runs through most of it: software should check its own work. In Pakka and Baad Mein the model reads and code verifies. In MergePay and Handshake the contract checks the work before money moves. In Bhoot, git vouches for every claim. Models are good enough to act now, and the useful question is who verifies them.</p>
 <p>By day I’m a Developer Relations Engineer at BlokCapital, where I write the docs, SDK guides and reference code that get outside developers to a first integration. Before that I built neobanking backends at Orbitxpay and frontends at Metaborong.</p>
-<p>I also make videos. I write, film, edit and post them myself, and ${SHOW_VIDEOS ? 'you can see <a href="/proof-of-work">six of them here</a>' : `you can watch them on <a href="${links.instagram}">Instagram</a>`}. Lately I’ve been drawn to small tools for real people, like <a href="/projects/chithi">Chithi</a>, which reads bills aloud for my family in Bengali, and <a href="/projects/pakka">Pakka</a>, which turns a home baker’s WhatsApp orders into a bake sheet.</p>
+<p>I also make videos. I write, film, edit and post them myself, and ${SHOW_VIDEOS ? `you can watch <a href="/proof-of-work">${eps.length + videos.length} of them here</a>` : `you can watch them on <a href="${links.instagram}">Instagram</a>`}. At BlokCapital I ran the growth side too: <a href="/growth">300 to 3,000+ users in four months</a>. Lately I’ve been drawn to small tools for real people, like <a href="/projects/chithi">Chithi</a>, which reads bills aloud for my family in Bengali, and <a href="/projects/pakka">Pakka</a>, which turns a home baker’s WhatsApp orders into a bake sheet.</p>
 </div>
 <div class="t-photo" style="border-radius:var(--r);overflow:hidden"><img src="/assets/rohit-purkait.jpg" width="460" height="460" alt="Portrait of Rohit Purkait outdoors"></div>
 </section>
@@ -314,13 +335,18 @@ ${contact}`,
 });
 
 // Videos: the daily series, then one-off videos
-const SER = `/proof-of-work/${series.slug}`, eps = series.episodes;
+const SER = `/proof-of-work/${series.slug}`;
 const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-const tweetUrl = (id) => `https://x.com/codeswithroh/status/${id}`;
-const embed = (id) => `<blockquote class="twitter-tweet" data-dnt="true"><a href="https://twitter.com/codeswithroh/status/${id}">Watch on X</a></blockquote>`;
+// Where an episode can be watched: YouTube first, then the Instagram reel.
+const watchUrl = (e) => e.yt ? (e.short ? `https://www.youtube.com/shorts/${e.yt}` : `https://www.youtube.com/watch?v=${e.yt}`) : e.ig ? `https://www.instagram.com/reel/${e.ig}/` : '';
+// A thumbnail that swaps itself for the YouTube player on click (site.js), so 20+ videos don't load 20+ iframes.
+const player = (e) => e.yt
+  ? `<a class="yt${e.short ? ' sh' : ''}" href="${watchUrl(e)}" data-yt="${e.yt}" aria-label="Play ${esc(e.t)}"><img src="https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></a>`
+  : e.ig ? `<a class="yt none" href="${watchUrl(e)}"><span>${icon('instagram')} Watch the reel on Instagram</span></a>`
+  : `<div class="yt none"><span>Posted on my old X account, which was suspended</span></div>`;
 const pad = (n) => String(n).padStart(2, '0');
 const seriesCard = `<a class="series" href="${SER}" data-r>
-<div class="s-l"><span class="mono">Daily series · ${eps.length} episodes since ${day(eps[0].date)}</span><h2>${esc(series.name)}</h2><p>${esc(series.blurb)}</p><span class="more">Watch every episode ${icon('arrow-right')}</span></div>
+<div class="s-l"><span class="mono">Video series ·${eps.length} episodes since ${day(eps[0].date)}</span><h2>${esc(series.name)}</h2><p>${esc(series.blurb)}</p><span class="more">Watch every episode ${icon('arrow-right')}</span></div>
 <ol class="s-eps">${eps.map((e) => `<li><b>${pad(e.n)}</b><span>${esc(e.t)}</span></li>`).join('')}</ol></a>`;
 const spanDays = Math.round((new Date(eps.at(-1).date) - new Date(eps[0].date)) / 864e5) + 1;
 const seriesPage = layout({
@@ -328,14 +354,14 @@ const seriesPage = layout({
   desc: `${eps.length} episodes of ${series.name}, a daily video series by Rohit Purkait. Each one answers a question about AI agents or growth with something he built or measured.`,
   jsonld: [{ '@context': 'https://schema.org', '@graph': [
     { '@type': 'CreativeWorkSeries', name: series.name, url: `${SITE}${SER}`, description: series.blurb, author: { '@id': `${SITE}/#person` }, startDate: eps[0].date,
-      hasPart: eps.map((e) => ({ '@type': 'Episode', episodeNumber: e.n, name: e.t, abstract: e.q, datePublished: e.date, url: tweetUrl(e.id) })) },
+      hasPart: eps.map((e) => ({ '@type': 'Episode', episodeNumber: e.n, name: e.t, abstract: e.q, datePublished: e.date, ...(watchUrl(e) ? { url: watchUrl(e) } : {}) })) },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', `${SITE}/`], ['Videos', `${SITE}/proof-of-work`], [series.name, `${SITE}${SER}`]].map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, item })) }] }],
   body: `<header class="wrap page-h">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/proof-of-work">Videos</a> / ${esc(series.name)}</nav>
 <h1>How It Actually <em>Works</em></h1><p class="lead">${esc(series.blurb)} ${esc(series.made)}</p>
 </header>
 <section class="wrap" style="padding-bottom:28px"><div class="stats">
-<div><strong>${eps.length}</strong><span>episodes posted</span></div>
+<div><strong>${eps.length}</strong><span>episodes</span></div>
 <div><strong>${spanDays}</strong><span>days, ${day(eps[0].date)} to ${day(eps.at(-1).date)}</span></div>
 <div><strong>1</strong><span>question per episode</span></div>
 <div><strong>0</strong><span>editors hired</span></div>
@@ -344,18 +370,57 @@ const seriesPage = layout({
 <div class="m"><div class="top"><b>${pad(e.n)}</b><time class="mono" datetime="${e.date}">${day(e.date)}</time></div>
 <h2>${esc(e.t)}</h2><p class="q"><span class="mono">Answers</span>${esc(e.q)}</p><p>${esc(e.shows)}</p>
 <div class="stack">${e.nums.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
-<p class="go"><a href="${tweetUrl(e.id)}">Watch on X ${icon('arrow-up-right')}</a>${e.link ? `<a href="${e.link[1]}">${icon('github')} ${esc(e.link[0])}</a>` : ''}</p></div>
-<div class="e">${embed(e.id)}</div></li>`).join('\n')}</ol></section>
+<p class="go">${watchUrl(e) ? `<a href="${watchUrl(e)}">${e.yt ? 'Watch on YouTube' : 'Watch on Instagram'} ${icon('arrow-up-right')}</a>` : ''}${e.link ? `<a href="${e.link[1]}">${icon('github')} ${esc(e.link[0])}</a>` : ''}</p></div>
+<div class="e">${player(e)}</div></li>`).join('\n')}</ol></section>
 ${contact}`,
 });
 
 const pow = layout({
   path: '/proof-of-work', active: 'videos', title: 'Rohit Purkait: DevRel and Technical Video Portfolio',
-  desc: `How It Actually Works, a daily series with ${eps.length} episodes so far, plus six developer videos written, filmed, edited and posted solo by Rohit Purkait.`,
-  jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'DevRel and video portfolio', url: `${SITE}/proof-of-work`, author: { '@id': `${SITE}/#person` } }],
-  body: `<header class="wrap page-h"><h1>Proof of <em>work</em></h1><p class="lead">A daily series and six one-off videos, all written, filmed, edited and posted on my own. No team and no agency. This is what I’d bring to a DevRel or video role.</p></header>
+  desc: `How It Actually Works, a video series with ${eps.length} episodes so far, plus ${videos.length} one-off growth and developer videos written, filmed, edited and posted solo by Rohit Purkait.`,
+  jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Growth and DevRel video portfolio', url: `${SITE}/proof-of-work`, author: { '@id': `${SITE}/#person` } }],
+  body: `<header class="wrap page-h"><h1>Proof of <em>work</em></h1><p class="lead">${eps.length + videos.length} videos, all written, filmed, edited and posted on my own. No team and no agency.</p></header>
+<section class="wrap" style="padding-bottom:28px"><div class="stats">
+<div><strong>${eps.length + videos.length}</strong><span>videos made solo</span></div>
+<div><strong>1M+</strong><span>views on one series</span></div>
+<div><strong>${eps.filter((e) => e.yt).length + videos.length}</strong><span>on YouTube</span></div>
+<div><strong>0</strong><span>editors hired</span></div>
+</div></section>
 <section class="wrap" style="padding-bottom:14px">${seriesCard}</section>
-<section class="wrap"><div class="vid">${videos.map((v) => `<article data-r><span class="mono">${v.kind}</span><h2>${esc(v.t)}</h2><p>${esc(v.d)}</p><div class="e"><blockquote class="twitter-tweet" data-dnt="true"><a href="https://twitter.com/codeswithroh/status/${v.id}">Watch on X</a></blockquote></div></article>`).join('')}</div></section>
+<section class="wrap"><div class="sec-head"><h2>One-off <em>videos</em></h2><a class="more" href="${links.youtube}">YouTube channel ${icon('arrow-up-right')}</a></div><div class="vid">${videos.map((v) => `<article data-r><span class="mono">${v.kind}</span><h2>${esc(v.t)}</h2><p>${esc(v.d)}</p><div class="e">${player(v)}</div></article>`).join('')}</div></section>
+${contact}`,
+});
+
+// Growth: the BlokCapital programme and AI content work. Numbers only from Rohit's own work; no industry benchmarks.
+const fmt = (n, plus) => n.toLocaleString('en-US') + (plus ? '+' : '');
+const growthEps = eps.filter((e) => e.n >= 17);
+const growth = layout({
+  path: '/growth', active: 'growth', title: 'Growth work by Rohit Purkait: BlokCapital 300 to 3,000+ users in 4 months',
+  desc: 'How Rohit Purkait grew BlokCapital from 300 to 3,000+ registered users and 100 to 1,000+ active users in four months with two-sided referrals, video ambassadors and daily content.',
+  jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'BlokCapital: 300 to 3,000+ users in four months', url: `${SITE}/growth`, author: { '@id': `${SITE}/#person` } }],
+  body: `<header class="wrap page-h"><h1>Growth, with the <em>numbers</em></h1><p class="lead">What I did at BlokCapital, a crypto and DAO product, over four months, and what my AI content work brought in for clients.</p></header>
+<section class="wrap" style="padding-bottom:28px"><div class="stats">
+<div><strong>10×</strong><span>registered users in 4 months</span></div>
+<div><strong>10×</strong><span>active users</span></div>
+<div><strong>~500</strong><span>referral signups</span></div>
+<div><strong>600+</strong><span>ambassador videos</span></div>
+</div></section>
+<section class="wrap" style="padding-bottom:14px"><div class="two">
+<div class="panel" data-r><span class="mono">BlokCapital · before and after</span><h2 style="font-size:30px;margin:6px 0 18px">300 → 3,000+ users</h2>
+<div class="ba">${blok.before.map(([l, a, b]) => `<div class="row"><span class="l">${l}</span><div class="bars"><i style="--w:${(a / b * 100).toFixed(1)}%"><b>${fmt(a)}</b></i><i class="after" style="--w:100%"><b>${fmt(b, l !== 'X followers')}</b></i></div></div>`).join('')}</div>
+<p class="note">Users over 4 months; X followers over 6. Referral signups and videos are counted on their own, not inside the user totals.</p></div>
+<div class="panel" data-r><span class="mono">BlokCapital · business</span><h2 style="font-size:30px;margin:6px 0 18px">Content that brought in clients</h2>
+<div class="mini">${blok.biz.map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join('')}</div>
+<p class="note">5 of ~30 inbound leads signed, about 1 in 6. The ~20K is total DAO membership, not active members.</p>
+<ul class="proof">${blok.proof.map(([l, u]) => `<li><a href="${u}">${l} ${icon('arrow-up-right')}</a></li>`).join('')}</ul></div>
+</div></section>
+<section class="wrap sec" style="padding-top:40px"><div class="sec-head"><h2>What I <em>ran</em></h2></div>
+<div class="plays">${blok.plays.map(([t, d, n], i) => `<article class="panel" data-r><b>${String(i + 1).padStart(2, '0')}</b><h3>${t}</h3><p>${d}</p><span class="chip">${n}</span></article>`).join('')}</div></section>
+<section class="wrap" style="padding-bottom:14px"><div class="panel" data-r><span class="mono">AI product content · clients</span><h2 style="font-size:30px;margin:6px 0 18px">Videos and posts for AI tools</h2>
+<div class="mini">${blok.ai.map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join('')}</div>
+<p class="note">Across all AI client work, mostly on X, including ${blok.aiClients.map(([n, u, w]) => `<a href="${u}">${n}</a> (${w})`).join(' and ')}. Client-side signups weren’t tracked, so I don’t claim any.</p></div></section>
+${SHOW_VIDEOS ? `<section class="wrap sec" style="padding-top:40px"><div class="sec-head"><h2>Growth, <em>explained</em></h2><a class="more" href="${SER}">All ${eps.length} episodes ${icon('arrow-right')}</a></div>
+<div class="gv">${growthEps.map((e) => `<a href="${SER}#ep${e.n}" data-r><b>${pad(e.n)}</b><span>${esc(e.t)}</span></a>`).join('')}</div></section>` : ''}
 ${contact}`,
 });
 
@@ -366,15 +431,15 @@ const notFound = layout({
 
 ['site.css', 'site.js'].forEach((f) => copyFileSync(join(root, 'src', f), join(root, 'assets', f)));
 const out = (f, s) => { const p = join(root, f); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s); };
-out('index.html', home); out('projects.html', projectsPage); out('about.html', about); out('404.html', notFound);
+out('index.html', home); out('projects.html', projectsPage); out('about.html', about); out('growth.html', growth); out('404.html', notFound);
 if (SHOW_VIDEOS) { out('proof-of-work.html', pow); out(`${SER.slice(1)}.html`, seriesPage); }
 else ['proof-of-work.html', 'proof-of-work'].forEach((f) => rmSync(join(root, f), { recursive: true, force: true }));
 projects.forEach((p, i) => out(`projects/${p.slug}.html`, projectPage(p, i)));
 
-const urls = ['/', '/projects', '/about', ...(SHOW_VIDEOS ? ['/proof-of-work', SER] : []),...projects.map((p) => `/projects/${p.slug}`)];
+const urls = ['/', '/projects', '/growth', '/about',...(SHOW_VIDEOS ? ['/proof-of-work', SER] : []),...projects.map((p) => `/projects/${p.slug}`)];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 out('site.webmanifest', JSON.stringify({ name: 'Rohit Purkait', short_name: 'Rohit', start_url: '/', display: 'browser', background_color: '#F7F2E8', theme_color: '#F7F2E8', icons: [{ src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
-out('llms.txt', `# Rohit Purkait\n\n> Growth engineer, AI engineer and social media strategist, online as codeswithroh. Winner of 20+ hackathons. Developer Relations Engineer at BlokCapital. Creator of Tastemaker, a Claude Code skill with ${facts.stars} GitHub stars.\n\n## Pages\n- [About](${SITE}/about): background, experience, awards, education\n- [Projects](${SITE}/projects): every project\n${SHOW_VIDEOS ? `- [Videos](${SITE}/proof-of-work): developer video work\n- [${series.name}](${SITE}${SER}): daily video series, ${eps.length} episodes\n` : ''}\n${Object.entries(categories).map(([k, c]) => `## ${c.label}\n${projects.filter((p) => p.cat === k).map((p) => `- [${p.name}](${SITE}/projects/${p.slug}): ${p.tagline}`).join('\n')}`).join('\n\n')}\n\n## Contact\n- Email: ${EMAIL}\n- GitHub: ${links.github}\n- X: ${links.x}\n- LinkedIn: ${links.linkedin}\n`);
+out('llms.txt', `# Rohit Purkait\n\n> Growth engineer, AI engineer and social media strategist, online as codeswithroh. Winner of 20+ hackathons. Developer Relations Engineer at BlokCapital. Creator of Tastemaker, a Claude Code skill with ${facts.stars} GitHub stars.\n\n## Pages\n- [About](${SITE}/about): background, experience, awards, education\n- [Projects](${SITE}/projects): every project\n- [Growth](${SITE}/growth): BlokCapital, 300 to 3,000+ registered users in 4 months; AI client content, 1M+ impressions\n${SHOW_VIDEOS ? `- [Videos](${SITE}/proof-of-work): ${eps.length + videos.length} videos, on YouTube\n- [${series.name}](${SITE}${SER}): video series, ${eps.length} episodes\n` : ''}\n${Object.entries(categories).map(([k, c]) => `## ${c.label}\n${projects.filter((p) => p.cat === k).map((p) => `- [${p.name}](${SITE}/projects/${p.slug}): ${p.tagline}`).join('\n')}`).join('\n\n')}\n\n## Contact\n- Email: ${EMAIL}\n- GitHub: ${links.github}\n- X: ${links.x}\n- Instagram: ${links.instagram}\n- YouTube: ${links.youtube}\n- LinkedIn: ${links.linkedin}\n`);
 if (process.argv[2] === '--og') writeFileSync(join(root, 'assets/og/list.json'), JSON.stringify([...projects.map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, tint: tint(p), shot: hasShot(p) })), { slug: series.slug, name: series.name, tagline: `A daily video series. ${eps.length} episodes, one question each.`, tint: 'butter', shot: false }]));
 console.log(`built ${urls.length} pages`);

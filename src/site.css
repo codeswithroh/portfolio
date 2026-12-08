@@ -54,7 +54,7 @@ ul{margin:0;padding:0;list-style:none}
 .pocket .card img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 0)}
 .pocket .note{background:#FBEBD0;border-color:#FBEBD0;padding:14px 14px;z-index:1;font:italic 400 clamp(13px,1.8vw,18px)/1.3 var(--serif);text-align:left;color:#7A4A14}
 @media (hover:hover){.pocket .card:hover{transform:translateY(-22px) rotate(var(--rot))}}
-.flap{position:absolute;left:0;right:0;bottom:0;height:47%;background:var(--olive);border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:center;color:#EFE8CE;font:italic 400 clamp(44px,9vw,84px) var(--serif);z-index:3;box-shadow:0 -10px 24px -14px rgba(32,28,23,.5)}
+.flap{position:absolute;pointer-events:none;left:0;right:0;bottom:0;height:47%;background:var(--olive);border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:center;color:#EFE8CE;font:italic 400 clamp(44px,9vw,84px) var(--serif);z-index:3;box-shadow:0 -10px 24px -14px rgba(32,28,23,.5)}
 .flap::before{content:'';position:absolute;inset:12px 12px 0;border:2px dashed rgba(239,232,206,.4);border-bottom:0;border-radius:10px 10px 0 0}
 .pocket::before{content:'';position:absolute;left:5%;right:5%;bottom:0;height:64%;background:var(--olive-deep);border-radius:18px 18px 0 0}
 .dock{display:inline-flex;align-items:end;gap:8px;padding:9px 12px;margin-top:-30px;position:relative;z-index:4;background:rgba(255,253,248,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
@@ -123,7 +123,8 @@ a.tile:hover{transform:translateY(-3px)}
 .chart .ar{fill:var(--peach);opacity:.45}
 .chart .ax{font:400 11px var(--mono);fill:var(--muted)}
 .chart .pk{font:italic 400 15px var(--serif);fill:var(--ink)}
-.side-t{display:grid;gap:14px;grid-template-rows:1fr 1fr}
+.side-t{display:grid;gap:14px;grid-template-rows:repeat(3,1fr)}
+.side-t .gt{padding:18px 22px}.side-t .gt strong{font-size:clamp(32px,4vw,44px)}
 .gt{border-radius:var(--r);padding:24px;background:var(--tint);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s var(--ease)}
 a.gt:hover{transform:translateY(-3px)}
 .gt strong{font:400 clamp(38px,5vw,54px)/1 var(--serif)}
@@ -302,3 +303,53 @@ body{font-size:16px}
 .cat{min-height:170px}
 .foot a{margin-left:0;margin-right:16px}
 }
+/* Skeleton: screenshots shimmer until they load (site.js adds .ok). */
+.shot img,.pcard .th img,.gt img,.tile img,.pocket .card img{background:linear-gradient(100deg,rgba(32,28,23,.06) 40%,rgba(32,28,23,.13) 50%,rgba(32,28,23,.06) 60%) 0 0/200% 100%;animation:sk 1.3s linear infinite}
+img.ok{animation:none;background:none}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.shot img,.pcard .th img,.gt img,.tile img,.pocket .card img{animation:none}}
+/* YouTube thumbnail that turns into the player on click (site.js). */
+.yt{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-s);overflow:hidden;background:#201C17;text-decoration:none}
+.yt.sh{aspect-ratio:9/16;max-width:300px;margin-inline:auto}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.yt .pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--tomato);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s var(--ease)}
+.yt .pl svg{width:28px;height:28px;margin-left:3px}
+.yt:hover .pl{transform:scale(1.08)}
+.yt.none{display:grid;place-items:center;background:var(--paper);color:var(--ink);border:1px dashed var(--line);font-family:var(--mono);font-size:14px;text-align:center;padding:16px}
+.yt.none span{display:inline-flex;gap:8px;align-items:center}
+.yt img{background:linear-gradient(100deg,rgba(255,255,255,.04) 40%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.04) 60%) 0 0/200% 100%;animation:sk 1.3s linear infinite}
+/* Growth page */
+.ba{display:grid;gap:16px}
+.ba .row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+.ba .l{font-size:15px}
+.ba .bars{display:grid;gap:5px}
+.ba i{display:block;width:var(--w);min-width:64px;height:26px;border-radius:6px;background:var(--line);position:relative;font-style:normal}
+.ba i.after{background:var(--tomato)}
+.ba i b{position:absolute;left:8px;top:50%;transform:translateY(-50%);font:500 13px var(--mono)}
+.ba i.after b{color:#fff}
+.note{font-size:14px;line-height:1.45;margin-top:16px;opacity:.75}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini div{background:var(--paper);border-radius:var(--r-s);padding:14px}
+.mini strong{display:block;font:400 clamp(28px,3.4vw,40px)/1 var(--serif)}
+.mini span{font-size:14px}
+.proof{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-family:var(--mono);font-size:14px}
+.proof a{display:inline-flex;gap:6px;align-items:center}
+.plays{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plays article{display:flex;flex-direction:column;gap:8px}
+.plays b{font:400 40px/1 var(--serif);color:var(--tomato)}
+.plays h3{font-size:22px}
+.plays p{font-size:15px;line-height:1.4;flex:1}
+.chip{align-self:flex-start;background:var(--butter);border-radius:99px;padding:5px 12px;font:500 13px var(--mono)}
+.gv{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gv a{display:flex;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:14px 16px;text-decoration:none;transition:transform .2s var(--ease)}
+.gv a:hover{transform:translateY(-2px)}
+.gv b{font:400 28px/1 var(--serif);color:var(--tomato)}
+.gv span{font-size:15px;line-height:1.35}
+@media (max-width:900px){.plays{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.plays{grid-template-columns:1fr}.mini{grid-template-columns:1fr 1fr}.ba .row{grid-template-columns:1fr}.yt.sh{max-width:240px}}
+@media (prefers-reduced-motion:reduce){.yt img{animation:none}}
+.foot span{display:flex;flex-wrap:wrap;row-gap:8px}
+.skills>*{min-width:0}
+@media (max-width:560px){.skills{grid-template-columns:1fr}}
+.nav a{white-space:nowrap}
+@media (max-width:430px){.nav{gap:0;padding-left:10px}.nav a.l{padding:6px 6px;font-size:14px}.nav a.cta{padding:6px 11px;font-size:14px}}
