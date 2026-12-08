@@ -1,6 +1,20 @@
 (function () {
   var d = document, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Instant page switches: once the page is idle, prefetch every internal page it links to
+  // (Chrome keeps prefetched pages for 5 minutes), and start one the moment a link is pressed.
+  var seen = {};
+  var pre = function (a) {
+    if (!a || a.origin !== location.origin || a.hash && a.pathname === location.pathname) return;
+    var u = a.pathname; if (seen[u] || u === location.pathname || u.indexOf('/assets/') === 0) return; seen[u] = 1;
+    var l = d.createElement('link'); l.rel = 'prefetch'; l.href = u; l.as = 'document'; d.head.appendChild(l);
+  };
+  var all = function () { [].forEach.call(d.querySelectorAll('a[href^="/"]'), pre); };
+  if (!(navigator.connection && navigator.connection.saveData)) (window.requestIdleCallback || setTimeout)(all, { timeout: 1500 });
+  ['pointerdown', 'touchstart', 'mouseover'].forEach(function (t) {
+    d.addEventListener(t, function (e) { pre(e.target.closest && e.target.closest('a[href^="/"]')); }, { passive: true });
+  });
+
   // Stop the skeleton shimmer once each image has loaded.
   d.querySelectorAll('img').forEach(function (im) {
     var ok = function () { im.classList.add('ok'); };
