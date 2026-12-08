@@ -134,7 +134,7 @@ function layout({ path, title, desc, body, jsonld = [], active, og = '/assets/og
 <link rel="me" href="${links.x}">
 <link rel="preload" href="/assets/fonts/zodiak-italic-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${ver('site.css')}">
-<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/projects/*"},"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
 ${jsonld.map(ld).join('\n')}
 </head>
 <body>
@@ -343,10 +343,10 @@ const watchUrl = (e) => e.yt ? (e.short ? `https://www.youtube.com/shorts/${e.yt
 const player = (e) => e.yt
   ? `<a class="yt${e.short ? ' sh' : ''}" href="${watchUrl(e)}" data-yt="${e.yt}" aria-label="Play ${esc(e.t)}"><img src="https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></a>`
   : e.ig ? `<a class="yt none" href="${watchUrl(e)}"><span>${icon('instagram')} Watch the reel on Instagram</span></a>`
-  : `<div class="yt none"><span>Posted on my old X account, which was suspended</span></div>`;
+  : '';
 const pad = (n) => String(n).padStart(2, '0');
 const seriesCard = `<a class="series" href="${SER}" data-r>
-<div class="s-l"><span class="mono">Video series ·${eps.length} episodes since ${day(eps[0].date)}</span><h2>${esc(series.name)}</h2><p>${esc(series.blurb)}</p><span class="more">Watch every episode ${icon('arrow-right')}</span></div>
+<div class="s-l"><span class="mono">Video series ·${eps.length} episodes since ${day(eps[0].date)}</span><h2>${esc(series.name)}</h2><p>${esc(series.blurb)}</p><span class="btn s-go">Watch all ${eps.length} episodes ${icon('arrow-right')}</span></div>
 <ol class="s-eps">${eps.map((e) => `<li><b>${pad(e.n)}</b><span>${esc(e.t)}</span></li>`).join('')}</ol></a>`;
 const spanDays = Math.round((new Date(eps.at(-1).date) - new Date(eps[0].date)) / 864e5) + 1;
 const seriesPage = layout({
@@ -371,7 +371,7 @@ const seriesPage = layout({
 <h2>${esc(e.t)}</h2><p class="q"><span class="mono">Answers</span>${esc(e.q)}</p><p>${esc(e.shows)}</p>
 <div class="stack">${e.nums.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
 <p class="go">${watchUrl(e) ? `<a href="${watchUrl(e)}">${e.yt ? 'Watch on YouTube' : 'Watch on Instagram'} ${icon('arrow-up-right')}</a>` : ''}${e.link ? `<a href="${e.link[1]}">${icon('github')} ${esc(e.link[0])}</a>` : ''}</p></div>
-<div class="e">${player(e)}</div></li>`).join('\n')}</ol></section>
+${player(e) ? `<div class="e">${player(e)}</div>` : ''}</li>`).join('\n')}</ol></section>
 ${contact}`,
 });
 

@@ -8,6 +8,8 @@
   });
 
   if ('IntersectionObserver' in window && !reduce) {
+    // Anything already on screen shows at once; only sections below the fold fade in on scroll.
+    d.querySelectorAll('[data-r]').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in', 'now'); });
     d.documentElement.classList.add('js');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });

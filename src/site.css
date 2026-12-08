@@ -353,3 +353,9 @@ img.ok{animation:none;background:none}
 @media (max-width:560px){.skills{grid-template-columns:1fr}}
 .nav a{white-space:nowrap}
 @media (max-width:430px){.nav{gap:0;padding-left:10px}.nav a.l{padding:6px 6px;font-size:14px}.nav a.cta{padding:6px 11px;font-size:14px}}
+/* Series card call to action: a real button, not small mono text. */
+.series .s-go{margin-top:auto;align-self:flex-start;font-size:17px;padding:14px 22px;gap:8px}
+.series:hover .s-go{transform:translateX(3px)}
+@media (max-width:560px){.series .s-go{align-self:stretch;justify-content:center}}
+.ep:not(:has(.e)){grid-template-columns:1fr}
+.js [data-r].now{transition:none}
