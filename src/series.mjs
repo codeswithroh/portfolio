@@ -100,5 +100,13 @@ export const series = {
       q: 'Who should post for a developer product?',
       shows: 'An engineer posting beats a brand account because people follow people. Ask each engineer for one post a week about a real problem they solved.',
       nums: ['1 post a week', 'people follow people', '64 s'] },
+    { n: 24, yt: 'LmBQWiFmows', short: true, date: '2026-12-09', t: 'The best growth hack ever was one line of text',
+      q: 'What do your users already send?',
+      shows: 'Hotmail put one line under every email its users sent, so every message was an ad delivered by a friend. Find what your users send and put your name on it.',
+      nums: ['~12M users', '18 months', '~$400M exit'] },
+    { n: 25, yt: 'ks7oLHEwHBg', short: true, date: '2026-12-10', t: 'Dropbox didn’t add a share button, they added a trade',
+      q: 'What should a referral reward be?',
+      shows: 'Dropbox gave both sides the thing users ran out of: storage. Ask what your user runs out of inside your product and give it to both sides.',
+      nums: ['+60% signups', '100K → 4M users', '~15 months'] },
   ],
 };
