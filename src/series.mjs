@@ -108,5 +108,9 @@ export const series = {
       q: 'What should a referral reward be?',
       shows: 'Dropbox gave both sides the thing users ran out of: storage. Ask what your user runs out of inside your product and give it to both sides.',
       nums: ['+60% signups', '100K → 4M users', '~15 months'] },
+    { n: 26, yt: 'BfRFD0OT-HE', short: true, date: '2026-12-11', t: 'Developer who wants to do growth? This is for you',
+      q: 'How does a developer end up in growth?',
+      shows: 'The hackathon projects that won had the best demo and the best story, not the best code. That’s how I went from writing APIs to growth engineering.',
+      nums: ['2–3 yrs of tickets', 'ETHGlobal win', '20+ hackathon wins'] },
   ],
 };

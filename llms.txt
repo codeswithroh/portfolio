@@ -6,8 +6,8 @@
 - [About](https://www.codeswithroh.live/about): background, experience, awards, education
 - [Projects](https://www.codeswithroh.live/projects): every project
 - [Growth](https://www.codeswithroh.live/growth): BlokCapital, 300 to 3,000+ registered users in 4 months; AI client content, 1M+ impressions
-- [Videos](https://www.codeswithroh.live/proof-of-work): 30 videos, on YouTube
-- [How It Actually Works](https://www.codeswithroh.live/proof-of-work/how-it-actually-works): video series, 25 episodes
+- [Videos](https://www.codeswithroh.live/proof-of-work): 31 videos, on YouTube
+- [How It Actually Works](https://www.codeswithroh.live/proof-of-work/how-it-actually-works): video series, 26 episodes
 
 ## Agent tools
 - [Pitch Video](https://www.codeswithroh.live/projects/pitch-video): Record yourself reading the pitch. Your agent does the edit.
